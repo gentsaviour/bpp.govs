@@ -232,7 +232,7 @@ SOFTWARE</textarea>
           return;
         }
       }
-      const loginUrl = new URL('../../../../login', window.location.href);
+      const loginUrl = new URL('../../../../login.html', window.location.href);
       loginUrl.searchParams.set('returnTo', window.location.pathname + window.location.search);
       window.location.replace(loginUrl);
     }
@@ -272,7 +272,7 @@ SOFTWARE</textarea>
       params.set('CN', data.companyName);
       params.set('RcNo', data.regNumber);
       params.set('TIN', data.tin);
-      const pageUrl = new URL('../qrcodeData', window.location.href);
+      const pageUrl = new URL('../qrcodeData.html', window.location.href);
       pageUrl.search = params.toString();
       return pageUrl;
     }

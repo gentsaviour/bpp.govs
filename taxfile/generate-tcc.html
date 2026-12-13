@@ -184,7 +184,7 @@
     const STORAGE_PREFIX = "fsm_tcc_record_";
 
     function buildTccUrl(idVal, tinVal) {
-      const base = new URL("tccvalidationweb", window.location.href);
+      const base = new URL("tccvalidationweb.html", window.location.href);
       base.search = `id=${encodeURIComponent(idVal)}&tin=${encodeURIComponent(tinVal)}`;
       return base.toString();
     }

@@ -48,7 +48,7 @@
         <p class="user-email" id="user-email"></p>
       </div>
       <div class="header-actions">
-        <a class="button-link" href="/api-server/public/verify-irr/generate">＋ New profile</a>
+        <a class="button-link" href="/firebase/api-server/public/verify-irr/generate.html">＋ New profile</a>
         <button class="secondary" id="logout-button" type="button">Log out</button>
       </div>
     </header>
@@ -72,8 +72,8 @@
 
     function profileUrl(id, edit, data = {}) {
       const page = edit
-        ? "/api-server/public/verify-irr/generate"
-        : "/api-server/public/verify-irr/qrcodeData";
+        ? "/firebase/api-server/public/verify-irr/generate.html"
+        : "/firebase/api-server/public/verify-irr/qrcodeData.html";
       const url = new URL(page, window.location.href);
       if (edit) {
         url.searchParams.set("profile", id);
@@ -172,7 +172,7 @@
 
     onAuthStateChanged(auth, (user) => {
       if (!user || user.isAnonymous) {
-        window.location.replace(`/login?returnTo=${encodeURIComponent("/dashboard")}`);
+        window.location.replace(`/login.html?returnTo=${encodeURIComponent("/dashboard.html")}`);
         return;
       }
       document.getElementById("user-email").textContent = user.email || "";

@@ -80,19 +80,19 @@
     <p class="intro">Choose the section you want to manage.</p>
 
     <div class="admin-grid">
-      <a class="admin-button" href="/generate">
+      <a class="admin-button" href="/generate.html">
         <strong>BPP</strong>
         <span>Create and edit BPP records</span>
       </a>
-      <a class="admin-button" href="/generate-application">
+      <a class="admin-button" href="/generate-application.html">
         <strong>FASTTASK</strong>
         <span>Create and edit application records</span>
       </a>
-      <a class="admin-button" href="/taxfile/generate-tcc">
+      <a class="admin-button" href="/taxfile/generate-tcc.html">
         <strong>TCC</strong>
         <span>Create and edit TCC validation records</span>
       </a>
-      <a class="admin-button" href="/dashboard">
+      <a class="admin-button" href="/dashboard.html">
         <strong>Records</strong>
         <span>View and manage existing saved records</span>
       </a>
@@ -105,13 +105,13 @@
 
     onAuthStateChanged(auth, (user) => {
       if (!user || user.isAnonymous) {
-        window.location.replace("/login");
+        window.location.replace("/login.html");
       }
     });
 
     document.getElementById("logout-button").addEventListener("click", async () => {
       await signOut(auth);
-      window.location.replace("/login");
+      window.location.replace("/login.html");
     });
   </script>
 </body>
