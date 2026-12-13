@@ -221,7 +221,7 @@ SOFTWARE</textarea>
       }
     }
 
-    function redirectToLogin(preserveDraft = true) {
+    function redirectTologin(preserveDraft = true) {
       if (preserveDraft) {
         try {
           sessionStorage.setItem('companyProfileDraft', JSON.stringify(readForm()));
@@ -295,7 +295,7 @@ SOFTWARE</textarea>
       try {
         const user = await waitForAuth();
         if (!user || user.isAnonymous) {
-          redirectToLogin(false);
+          redirectTologin(false);
         } else {
           const snapshot = await getDoc(doc(db, 'companyProfiles', profileId));
           if (!snapshot.exists() || snapshot.data().ownerUid !== user.uid) {
@@ -325,7 +325,7 @@ SOFTWARE</textarea>
       try {
         const user = await waitForAuth();
         if (!user || user.isAnonymous) {
-          redirectToLogin();
+          redirectTologin();
           return;
         }
 
