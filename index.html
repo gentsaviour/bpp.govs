@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Federal Contractors – BPP | GOVS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-accent: #d89b45;
+      --accent-dark: #a96f27;
+      --dark-blue: #18263a;
+      --navy: #111827;
+      --black-bg: #111827;
+      --light-gray: #f3f5f7;
+      --text-dark: #202938;
+      --text-muted: #667085;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ================= TOP BAR & NAVIGATION ================= */
+    .top-bar {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 13px;
+      padding: 10px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #222;
+    }
+
+    .top-bar-info {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-info span i {
+      color: var(--primary-accent);
+      margin-right: 6px;
+    }
+
+    .top-badge {
+      background: var(--primary-accent);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .top-badge span {
+      background: var(--accent-dark);
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-left: 4px;
+    }
+
+    .navbar {
+      background: var(--white);
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--dark-blue);
+      text-decoration: none;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      background: var(--dark-blue);
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--dark-blue);
+    }
+
+    .nav-links a.auth-link {
+      padding: 9px 16px;
+      border-radius: 4px;
+      background: var(--dark-blue);
+      color: var(--white);
+    }
+
+    .nav-links a.auth-link:hover {
+      background: #263b5a;
+      color: var(--white);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #dfe5e2;
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--dark-blue);
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    section,
+    #home {
+      scroll-margin-top: 82px;
+    }
+
+    /* ================= 1. HERO ("HELLO") SECTION ================= */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(216, 155, 69, 0.18), transparent 28%),
+        linear-gradient(135deg, #111827 0%, #18263a 72%, #263b5a 100%);
+      color: var(--white);
+      padding: 110px 6% 140px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--primary-accent);
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.12;
+      max-width: 850px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #dbe3ed;
+      max-width: 650px;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary-accent);
+      color: #202938;
+      color: var(--white);
+      padding: 14px 30px;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #e5af62;
+      color: #202938;
+    }
+
+    .btn-outline {
+      border: 2px solid var(--white);
+      color: var(--white);
+      padding: 12px 28px;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--text-dark);
+    }
+
+    /* ================= 2. SECOND SECTION (ACTION CARDS + ABOUT/MISSION) ================= */
+    .quick-cards-strip {
+      background: #eef1f4;
+      padding: 45px 6%;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .action-card {
+      background: var(--white);
+      padding: 28px 22px;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s;
+      text-decoration: none;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 165px;
+      border: 1px solid #dde3ea;
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-icon-badge {
+      width: 56px;
+      height: 56px;
+      background: #fff8ee;
+      color: var(--accent-dark);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      align-self: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .action-card h3 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.4;
+      letter-spacing: 0.4px;
+    }
+
+    /* About / Welcome Sub-section */
+    .about-section {
+      padding: 90px 6%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .director-box {
+      position: relative;
+    }
+
+    .director-box img {
+      width: 100%;
+      max-width: 420px;
+      height: 460px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .director-caption {
+      background: linear-gradient(90deg, var(--dark-blue), var(--navy));
+      color: white;
+      padding: 14px 20px;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .director-caption h4 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .director-caption p {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .about-content h2 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .mission-block {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .mission-block h3 {
+      color: var(--accent-dark);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* ================= GALLERY SECTION (NIGERIAN YOUTH & LEADERSHIP) ================= */
+    .gallery-section {
+      background: var(--light-gray);
+      padding: 85px 6%;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+
+    .section-header h2 {
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      transition: transform 0.25s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-info {
+      padding: 18px;
+      border-top: 3px solid var(--primary-accent);
+    }
+
+    .gallery-info h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .gallery-info span {
+      font-size: 13px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .gallery-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ================= 3. LAST SECTION (DIGITAL SERVICES + CONTACT & FOOTER) ================= */
+    .last-section {
+      padding: 85px 6% 40px;
+      background: var(--white);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1140px;
+      margin: 0 auto 80px;
+    }
+
+    .service-box {
+      background: var(--dark-blue);
+      padding: 16px;
+      border-radius: 4px;
+      text-align: center;
+      transition: transform 0.25s;
+    }
+
+    .service-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-inner {
+      background: var(--white);
+      padding: 32px 20px 26px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #fff8ee;
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .service-inner h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    /* Contact Block inside Last Section */
+    .contact-section {
+      background: var(--white);
+      padding: 85px 6%;
+    }
+
+    .contact-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: var(--light-gray);
+      border-radius: 8px;
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+
+    .contact-details h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact-details p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .contact-item {
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #d4d8d6;
+      border-radius: 4px;
+      font-size: 14px;
+      background: var(--white);
+    }
+
+    .contact-form button {
+      background: var(--dark-blue);
+      color: var(--white);
+      border: none;
+      padding: 15px;
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-form button:hover {
+      background: #263b5a;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 26px 6%;
+      font-size: 13px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 860px) {
+      .about-section,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .top-bar {
+        display: none;
+      }
+
+      .navbar {
+        padding: 12px 5%;
+        position: sticky;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .logo-circle {
+        width: 36px;
+        height: 36px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        padding: 10px 5% 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 8px;
+        border-bottom: 1px solid #edf0ee;
+      }
+
+      .nav-links a.auth-link {
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 76px 5% 90px;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(216, 155, 69, 0.16), transparent 30%),
+          linear-gradient(150deg, #111827 0%, #18263a 72%, #263b5a 100%);
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .about-section,
+      .gallery-section,
+      .last-section,
+      .contact-section {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .about-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+        gap: 36px;
+      }
+
+      .director-box img,
+      .director-caption {
+        max-width: none;
+      }
+
+      .director-box img {
+        height: 380px;
+      }
+
+      .contact-container {
+        padding: 32px 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero-btns,
+      .hero-btns a {
+        width: 100%;
+      }
+
+      .hero-btns a {
+        text-align: center;
+      }
+
+      .cards-grid,
+      .gallery-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content h2,
+      .section-header h2 {
+        font-size: 28px;
+      }
+
+      .director-box img {
+        height: 320px;
+      }
+
+      .contact-details h3 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INFO BAR -->
+  <div class="top-bar">
+    <div class="top-bar-info">
+      <span><i>✉</i> info@bppgovs.org</span>
+      <span><i>🕒</i> Open hours: Mon - Fri 8.00 am - 5.00 pm</span>
+      <span><i>❓</i> BPP HELP DESK</span>
+    </div>
+    <a href="#contact" class="top-badge">BPP &amp; <span>GOVS</span></a>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="#home" class="logo">
+      <div class="logo-circle">BPP</div>
+      <span>BPP &amp; GOVS</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
+    <ul class="nav-links" id="main-navigation">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#services">Digital Portals</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="/login" class="auth-link" id="account-link">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- ================= 1. HERO ("HELLO") SECTION ================= -->
+  <header id="home" class="hero">
+    <div class="hero-tag">Federal Contractors – BPP</div>
+    <h1>Opportunity, Vision &amp; Enterprise Solutions</h1>
+    <p>
+      An initiative of Best People of Party (BPP), under Global Opportunity &amp; Vision Summit (GOVS), delivering practical contracting, business development, and workforce solutions.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Start a Conversation</a>
+      <a href="#about" class="btn-outline">Learn About BPP &amp; GOVS</a>
+    </div>
+  </header>
+
+  <!-- ================= 2. SECOND SECTION (QUICK CARDS + ABOUT & MISSION) ================= -->
+  <section id="programs" class="quick-cards-strip">
+    <div class="cards-grid">
+      <a href="#contact" class="action-card">
+        <div class="card-icon-badge">01</div>
+        <h3>Explore Contracting Opportunities</h3>
+      </a>
+      <a href="#contact" class="action-card">
+        <div class="card-icon-badge">02</div>
+        <h3>Connect with Business Partners</h3>
+      </a>
+      <a href="#contact" class="action-card">
+        <div class="card-icon-badge">03</div>
+        <h3>Access Skills &amp; Training</h3>
+      </a>
+      <a href="#contact" class="action-card">
+        <div class="card-icon-badge">04</div>
+        <h3>Join the GOVS Community</h3>
+      </a>
+      <a href="#services" class="action-card">
+        <div class="card-icon-badge">05</div>
+        <h3>Review Certifications &amp; Services</h3>
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="director-box">
+      <img
+        src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=800&q=80"
+        alt="BPP and GOVS professional team"
+      />
+      <div class="director-caption">
+        <h4>Federal Contractors – BPP</h4>
+        <p>An initiative of Best People of Party, under GOVS</p>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <h2>Welcome to BPP &amp; GOVS</h2>
+      <p>
+        Federal Contractors – BPP is an initiative of Best People of Party (BPP), operating under the Global Opportunity &amp; Vision Summit (GOVS). We connect people, organizations, and opportunities through responsible business development and enterprise support.
+      </p>
+      <p>
+        Our name is not related to government or political office. “Party” is used as the organization’s established name, and neither BPP nor GOVS represents or is affiliated with any government agency or political party.
+      </p>
+
+      <div class="mission-block">
+        <h3>Our Mission</h3>
+        <p>
+          To create meaningful opportunities through ethical leadership, professional development, strategic partnerships, and practical business solutions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY SECTION ================= -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header">
+      <h2>Partners &amp; Impact Gallery</h2>
+      <p>Explore the people, businesses, and communities advancing through BPP and GOVS opportunities.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img
+          src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=700&q=80"
+          alt="Business technology partner"
+        />
+        <div class="gallery-info">
+          <h4>Technology Partnership</h4>
+          <span>Digital Solutions • Business Growth</span>
+          <p>Supporting a digital platform that connects small businesses with new markets and customers.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img
+          src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=700&q=80"
+          alt="Renewable energy partner"
+        />
+        <div class="gallery-info">
+          <h4>Renewable Energy Initiative</h4>
+          <span>Clean Energy • Enterprise Development</span>
+          <p>Helping local enterprises adopt practical, reliable, and sustainable energy solutions.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img
+          src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=700&q=80"
+          alt="Creative enterprise partner"
+        />
+        <div class="gallery-info">
+          <h4>Creative Enterprise</h4>
+          <span>Fashion • Product &amp; Market Development</span>
+          <p>Connecting creative businesses with tools, training, and opportunities to expand beyond local markets.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80"
+          alt="Professional development partner"
+        />
+        <div class="gallery-info">
+          <h4>Professional Development</h4>
+          <span>Data • Finance • Career Readiness</span>
+          <p>Preparing emerging professionals for roles across data, finance, and technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. LAST SECTION (DIGITAL SERVICES + CONTACT) ================= -->
+  <section id="services" class="last-section">
+    <div class="section-header">
+      <h2>Digital Services &amp; Portals</h2>
+      <p>Access our integrated youth support platforms, learning management systems, and grant verification tools.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-box">
+        <div class="service-inner">
+          <div class="service-circle">💻</div>
+          <h4>BPP Learning &amp; Development Portal</h4>
+        </div>
+      </div>
+
+      <div class="service-box">
+        <div class="service-inner">
+          <div class="service-circle">💰</div>
+          <h4>MSME Seed Grant Disbursement Tracker</h4>
+        </div>
+      </div>
+
+      <div class="service-box">
+        <div class="service-inner">
+          <div class="service-circle">🎓</div>
+          <h4>Professional Skills Registry</h4>
+        </div>
+      </div>
+
+      <div class="service-box">
+        <div class="service-inner">
+          <div class="service-circle">🤝</div>
+          <h4>Corporate Internship &amp; Job Matching</h4>
+        </div>
+      </div>
+
+      <div class="service-box">
+        <div class="service-inner">
+          <div class="service-circle">🏢</div>
+          <h4>State Innovation Hubs Directory</h4>
+        </div>
+      </div>
+
+      <div class="service-box">
+        <div class="service-inner">
+          <div class="service-circle">📊</div>
+          <h4>Community Impact Monitoring System</h4>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <div class="contact-details">
+        <h3>Get In Touch With Us</h3>
+        <p>Have questions about partnerships, training, contracting, or business opportunities? Reach out to the BPP team.</p>
+
+        <div class="contact-item">
+          <strong>Head Office</strong>
+          BPP and GOVS Business Office
+        </div>
+
+        <div class="contact-item">
+          <strong>Regional Partnerships</strong>
+          Partnership and opportunity inquiries
+        </div>
+
+        <div class="contact-item">
+          <strong>Email &amp; Helpline</strong>
+          info@bppgovs.org
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your message has been received by the BPP team.');">
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <select required>
+          <option value="">Select Service Area</option>
+          <option value="contracting">Federal Contracting Support</option>
+          <option value="business">Business Development</option>
+          <option value="training">Skills &amp; Training</option>
+          <option value="partnership">GOVS Partnership</option>
+        </select>
+        <textarea rows="4" placeholder="Write your message or enquiry here..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Federal Contractors – BPP. An initiative of Best People of Party under GOVS. All Rights Reserved.
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      });
+    });
+  </script>
+
+  <script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { auth } from "./firebase/configure.js";
+
+    const accountLink = document.getElementById("account-link");
+    onAuthStateChanged(auth, (user) => {
+      if (user && !user.isAnonymous) {
+        accountLink.href = "/admin";
+        accountLink.textContent = "Admin";
+      } else {
+        accountLink.href = "/login";
+        accountLink.textContent = "Login";
+      }
+    });
+  </script>
+
+</body>
+</html>

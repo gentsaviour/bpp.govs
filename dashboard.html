@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | NaijaYouth Empower</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px 16px; background: #f3f6f4; color: #17231d; font-family: Arial, Helvetica, sans-serif; }
+    main { width: 100%; max-width: 860px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .brand { margin: 0 0 5px; color: #087749; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+    h1 { margin: 0; font-size: clamp(24px, 5vw, 32px); }
+    .user-email { margin: 7px 0 0; color: #66736b; font-size: 13px; overflow-wrap: anywhere; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .button-link { min-height: 42px; padding: 0 14px; border: 0; border-radius: 7px; background: #087749; color: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    button.secondary, .button-link.secondary { border: 1px solid #cfd8d1; background: #fff; color: #263a2e; }
+    button.danger { background: #a12622; }
+    button.danger:hover { background: #821d1a; }
+    button:disabled { opacity: .65; cursor: wait; }
+    .panel { padding: clamp(18px, 4vw, 28px); border: 1px solid #e0e6e1; border-radius: 14px; background: #fff; box-shadow: 0 8px 26px rgba(27,55,38,.06); }
+    .panel h2 { margin: 0 0 6px; font-size: 19px; }
+    .intro { margin: 0 0 20px; color: #66736b; font-size: 13px; line-height: 1.5; }
+    .profile-list { display: grid; gap: 12px; }
+    .profile-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid #e1e7e2; border-radius: 9px; }
+    .profile-card h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+    .profile-meta { margin: 6px 0 0; color: #66736b; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+    .card-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; }
+    .status { min-height: 20px; color: #58665e; font-size: 13px; line-height: 1.5; }
+    .status.error { color: #a12622; }
+    .empty { padding: 22px 10px; text-align: center; color: #66736b; font-size: 14px; line-height: 1.6; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) {
+      body { padding: 20px 12px; }
+      header, .profile-card { align-items: stretch; flex-direction: column; }
+      .header-actions { justify-content: flex-start; }
+      .card-actions { width: 100%; }
+      .card-actions > * { flex: 1 1 110px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="brand">NAIJAYOUTH</p>
+        <h1>Your dashboard</h1>
+        <p class="user-email" id="user-email"></p>
+      </div>
+      <div class="header-actions">
+        <a class="button-link" href="/api-server/public/verify-irr/generate">＋ New profile</a>
+        <button class="secondary" id="logout-button" type="button">Log out</button>
+      </div>
+    </header>
+    <section class="panel">
+      <h2>Your company profiles</h2>
+      <p class="intro">Only profiles created by this account are listed here. You can edit their details or open their public share link.</p>
+      <p class="status" id="dashboard-status" role="status" aria-live="polite">Loading your profiles…</p>
+      <div class="profile-list" id="profile-list"></div>
+      <div class="empty" id="empty-state" hidden>You have not created any profiles yet. Use “New profile” to get started.</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { collection, deleteDoc, doc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { auth, db } from "./firebase/configure.js";
+
+    const status = document.getElementById("dashboard-status");
+    const profileList = document.getElementById("profile-list");
+    let loadedUid = "";
+
+    function profileUrl(id, edit, data = {}) {
+      const page = edit
+        ? "/api-server/public/verify-irr/generate"
+        : "/api-server/public/verify-irr/qrcodeData";
+      const url = new URL(page, window.location.href);
+      if (edit) {
+        url.searchParams.set("profile", id);
+        url.searchParams.set("edit", "1");
+      } else {
+        url.searchParams.set("qrcodeData", id);
+        url.searchParams.set("BPPID", data.bppId || "");
+        url.searchParams.set("RefNo", data.refNumber || data.refNum || "");
+        url.searchParams.set("CN", data.companyName || data.compName || "");
+        url.searchParams.set("RcNo", data.regNumber || data.regNum || "");
+        url.searchParams.set("TIN", data.tin || "");
+      }
+      return url.href;
+    }
+
+    function addProfile(snapshot) {
+      const data = snapshot.data();
+      const card = document.createElement("article");
+      card.className = "profile-card";
+      const details = document.createElement("div");
+      const name = document.createElement("h3");
+      const companyName = data.companyName || data.compName || "";
+      const brandName = data.brandName || "";
+      const displayName = companyName || brandName || "Company profile";
+      name.textContent = displayName;
+      const meta = document.createElement("p");
+      meta.className = "profile-meta";
+      const brandMeta = brandName && brandName !== displayName ? `Brand: ${brandName} · ` : "";
+      meta.textContent = `${brandMeta}Reg. no. ${data.regNumber || data.regNum || "—"} · Ref. ${data.refNumber || data.refNum || "—"}`;
+      details.append(name, meta);
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+      const edit = document.createElement("a");
+      edit.className = "button-link";
+      edit.href = profileUrl(snapshot.id, true);
+      edit.textContent = "Edit";
+      const view = document.createElement("a");
+      view.className = "button-link secondary";
+      view.href = profileUrl(snapshot.id, false, data);
+      view.target = "_blank";
+      view.rel = "noopener noreferrer";
+      view.textContent = "View public profile";
+      const remove = document.createElement("button");
+      remove.className = "danger";
+      remove.type = "button";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", () => deleteProfile(snapshot.id, displayName, card, remove));
+      actions.append(edit, view, remove);
+      card.append(details, actions);
+      profileList.append(card);
+    }
+
+    async function deleteProfile(profileId, companyName, card, button) {
+      const displayName = companyName || "this company profile";
+      if (!window.confirm(`Delete ${displayName}? Its public share link will stop working.`)) return;
+
+      button.disabled = true;
+      status.classList.remove("error");
+      status.textContent = "Deleting profile…";
+      try {
+        await deleteDoc(doc(db, "companyProfiles", profileId));
+        card.remove();
+        const remaining = profileList.children.length;
+        document.getElementById("empty-state").hidden = remaining !== 0;
+        status.textContent = remaining
+          ? `Profile deleted. ${remaining} profile${remaining === 1 ? "" : "s"} remaining.`
+          : "Profile deleted.";
+      } catch (error) {
+        console.error("Could not delete the company profile.", error);
+        status.textContent = `Could not delete profile (${error.code || "unknown error"}). Check ownership and Firestore rules.`;
+        status.classList.add("error");
+        button.disabled = false;
+      }
+    }
+
+    async function loadProfiles(user) {
+      if (loadedUid === user.uid) return;
+      loadedUid = user.uid;
+      status.classList.remove("error");
+      status.textContent = "Loading your profiles…";
+
+      try {
+        const ownedProfiles = query(collection(db, "companyProfiles"), where("ownerUid", "==", user.uid));
+        const snapshot = await getDocs(ownedProfiles);
+        profileList.replaceChildren();
+        snapshot.forEach(addProfile);
+        document.getElementById("empty-state").hidden = !snapshot.empty;
+        status.textContent = snapshot.empty ? "" : `${snapshot.size} profile${snapshot.size === 1 ? "" : "s"}`;
+      } catch (error) {
+        console.error("Could not load the dashboard profiles.", error);
+        status.textContent = `Could not load profiles (${error.code || "unknown error"}). Check that Firestore rules are deployed and allow this signed-in account to read its own profiles.`;
+        status.classList.add("error");
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user || user.isAnonymous) {
+        window.location.replace(`/login?returnTo=${encodeURIComponent("/dashboard")}`);
+        return;
+      }
+      document.getElementById("user-email").textContent = user.email || "";
+      loadProfiles(user);
+    });
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      const button = document.getElementById("logout-button");
+      button.disabled = true;
+      try {
+        await signOut(auth);
+        window.location.replace("/");
+      } catch (error) {
+        console.error("Could not sign out.", error);
+        status.textContent = `Could not log out (${error.code || "unknown error"}). Please try again.`;
+        status.classList.add("error");
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

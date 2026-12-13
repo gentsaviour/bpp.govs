@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCC Validation Editor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f6f8; color: #333; min-height: 100vh; padding: 24px 15px; display: flex; justify-content: center; }
+    [hidden] { display: none !important; }
+    .edit-panel { width: 100%; max-width: 820px; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+    .panel-header { border-bottom: 2px solid #e1e4e8; padding-bottom: 12px; margin-bottom: 20px; }
+    .panel-header h2 { font-size: 20px; color: #111; }
+    .panel-header p { font-size: 12.5px; color: #666; margin-top: 4px; }
+    .form-section { margin-bottom: 22px; }
+    .section-title { font-size: 12.5px; font-weight: 700; color: #8b0000; text-transform: uppercase; margin-bottom: 12px; border-bottom: 1px solid #eaeaea; padding-bottom: 4px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .three-col { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 640px) { .form-grid, .three-col { grid-template-columns: 1fr; } .full-width { grid-column: span 1 !important; } }
+    .full-width { grid-column: span 2; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #4a5568; }
+    .form-group input { padding: 8px 10px; border: 1px solid #b5b5b5; border-radius: 4px; font-size: 13px; outline: none; }
+    .form-group input:focus { border-color: #8b0000; }
+    .btn-primary { background: #8b0000; color: #fff; border: 0; border-radius: 4px; padding: 11px 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #6d0000; }
+    .btn-secondary { background: #3a3a3a; color: #fff; border: 0; border-radius: 4px; padding: 10px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .link-output-box { margin-top: 20px; padding: 16px; border: 1px solid #f1b5b5; background: #fff6f6; border-radius: 6px; }
+    .link-output-box label { display: block; font-size: 12px; font-weight: 700; color: #8b0000; margin-bottom: 8px; }
+    .link-row { display: flex; gap: 8px; }
+    .link-row input { flex: 1; padding: 9px 10px; border: 1px solid #e29c9c; border-radius: 4px; background: #fff; font-size: 12px; }
+    .link-hint { margin-top: 8px; font-size: 12px; color: #374151; }
+    .link-hint a { color: #8b0000; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <section class="edit-panel">
+    <div class="panel-header">
+      <h2>TCC Validation Editor</h2>
+      <p>Edit all fields below and click <strong>Save</strong> to generate a link for <code>tccvalidationweb</code>.</p>
+    </div>
+
+    <form id="tcc-form">
+      <div class="form-section">
+        <div class="section-title">Link ID, TIN & Logo</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-link-id">Link ID (<code>id</code>)</label>
+            <input type="text" id="input-link-id" value="224329737840" required />
+          </div>
+          <div class="form-group">
+            <label for="input-link-tin">Link TIN (<code>tin</code>)</label>
+            <input type="text" id="input-link-tin" value="2001110027840" required />
+          </div>
+          <div class="form-group full-width">
+            <label for="input-logo-url">Header Logo Link (Image URL)</label>
+            <input type="url" id="input-logo-url" placeholder="https://example.com/logo.png" />
+          </div>
+          <div class="form-group full-width">
+            <label for="input-banner-logo-url">Inner Banner Logo Link (Image URL)</label>
+            <input type="url" id="input-banner-logo-url" placeholder="https://example.com/banner-logo.png" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Header, Navigation & Buttons</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-logo-acronym">Fallback Logo Acronym</label>
+            <input type="text" id="input-logo-acronym" value="FSM" />
+          </div>
+          <div class="form-group">
+            <label for="input-tagline">Header Tagline</label>
+            <input type="text" id="input-tagline" value="Together we build, Together we grow" />
+          </div>
+          <div class="form-group">
+            <label for="input-header-service">Top Service Text (3 lines with |)</label>
+            <input type="text" id="input-header-service" value="FASTME | REVENUE | SERVICE" />
+          </div>
+          <div class="form-group">
+            <label for="input-inner-service">Banner Service Text (3 lines with |)</label>
+            <input type="text" id="input-inner-service" value="FASTME | SOFT | SERVICE" />
+          </div>
+          <div class="form-group">
+            <label for="input-nav-home">Nav Button 1 Text</label>
+            <input type="text" id="input-nav-home" value="Home" />
+          </div>
+          <div class="form-group">
+            <label for="input-nav-admin">Nav Button 2 Text</label>
+            <input type="text" id="input-nav-admin" value="Admin Page" />
+          </div>
+          <div class="form-group">
+            <label for="input-user-status">User Status Label</label>
+            <input type="text" id="input-user-status" value="— Guest" />
+          </div>
+          <div class="form-group">
+            <label for="input-return-text">Return Link Button Text</label>
+            <input type="text" id="input-return-text" value="Return back" />
+          </div>
+          <div class="form-group">
+            <label for="input-portal-title">Portal Title</label>
+            <input type="text" id="input-portal-title" value="EServices Portal" />
+          </div>
+          <div class="form-group">
+            <label for="input-portal-subtitle">Portal Subtitle</label>
+            <input type="text" id="input-portal-subtitle" value="— For your TCC and Receipts" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Company & TCC Validation Details</div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="input-card-title">Card Heading</label>
+            <input type="text" id="input-card-title" value="TCC Validation" />
+          </div>
+          <div class="form-group full-width">
+            <label for="input-company-name">Name of Company</label>
+            <input type="text" id="input-company-name" value="SEMEC AGENCIES NIGERIA LIMITED" required />
+          </div>
+          <div class="form-group">
+            <label for="input-office-issued">Office Issued</label>
+            <input type="text" id="input-office-issued" value="MSTO CENTRAL DISTRICT" required />
+          </div>
+          <div class="form-group">
+            <label for="input-date-issued">Date Issued</label>
+            <input type="text" id="input-date-issued" value="2026-03-18 09:32:10" required />
+          </div>
+          <div class="form-group full-width">
+            <label for="input-expiry-date">Expiry Date</label>
+            <input type="text" id="input-expiry-date" value="2026-12-31" required />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Assessments & Revenue</div>
+        <div class="form-grid three-col">
+          <div class="form-group">
+            <label for="input-assess-1-label">Assessment Column 1 Heading</label>
+            <input type="text" id="input-assess-1-label" value="Assessment 2023" />
+          </div>
+          <div class="form-group">
+            <label for="input-assess-2-label">Assessment Column 2 Heading</label>
+            <input type="text" id="input-assess-2-label" value="Assessment 2024" />
+          </div>
+          <div class="form-group">
+            <label for="input-assess-3-label">Assessment Column 3 Heading</label>
+            <input type="text" id="input-assess-3-label" value="Assessment 2025" />
+          </div>
+          <div class="form-group">
+            <label for="input-rev-1">Revenue 1</label>
+            <input type="text" id="input-rev-1" value="2,450,000.00" required />
+          </div>
+          <div class="form-group">
+            <label for="input-rev-2">Revenue 2</label>
+            <input type="text" id="input-rev-2" value="3,180,500.00" required />
+          </div>
+          <div class="form-group">
+            <label for="input-rev-3">Revenue 3</label>
+            <input type="text" id="input-rev-3" value="4,120,000.00" required />
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Save</button>
+    </form>
+
+    <div class="link-output-box" id="link-output-box" hidden>
+      <label for="generated-link-input">Generated TCC Validation Link</label>
+      <div class="link-row">
+        <input type="text" id="generated-link-input" readonly />
+        <button type="button" class="btn-secondary" id="copy-link-btn">Copy Link</button>
+      </div>
+      <p class="link-hint">
+        <a id="open-generated-link" href="#" target="_blank" rel="noopener">Open tccvalidationweb</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_PREFIX = "fsm_tcc_record_";
+
+    function buildTccUrl(idVal, tinVal) {
+      const base = new URL("tccvalidationweb", window.location.href);
+      base.search = `id=${encodeURIComponent(idVal)}&tin=${encodeURIComponent(tinVal)}`;
+      return base.toString();
+    }
+
+    document.getElementById("tcc-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const record = {
+        linkId: document.getElementById("input-link-id").value.trim(),
+        linkTin: document.getElementById("input-link-tin").value.trim(),
+        logoUrl: document.getElementById("input-logo-url").value.trim(),
+        bannerLogoUrl: document.getElementById("input-banner-logo-url").value.trim(),
+        logoAcronym: document.getElementById("input-logo-acronym").value.trim(),
+        tagline: document.getElementById("input-tagline").value.trim(),
+        headerService: document.getElementById("input-header-service").value.trim(),
+        innerService: document.getElementById("input-inner-service").value.trim(),
+        navHome: document.getElementById("input-nav-home").value.trim(),
+        navAdmin: document.getElementById("input-nav-admin").value.trim(),
+        userStatus: document.getElementById("input-user-status").value.trim(),
+        returnText: document.getElementById("input-return-text").value.trim(),
+        portalTitle: document.getElementById("input-portal-title").value.trim(),
+        portalSubtitle: document.getElementById("input-portal-subtitle").value.trim(),
+        cardTitle: document.getElementById("input-card-title").value.trim(),
+        companyName: document.getElementById("input-company-name").value.trim(),
+        officeIssued: document.getElementById("input-office-issued").value.trim(),
+        dateIssued: document.getElementById("input-date-issued").value.trim(),
+        expiryDate: document.getElementById("input-expiry-date").value.trim(),
+        assess1Label: document.getElementById("input-assess-1-label").value.trim(),
+        assess2Label: document.getElementById("input-assess-2-label").value.trim(),
+        assess3Label: document.getElementById("input-assess-3-label").value.trim(),
+        rev1: document.getElementById("input-rev-1").value.trim(),
+        rev2: document.getElementById("input-rev-2").value.trim(),
+        rev3: document.getElementById("input-rev-3").value.trim()
+      };
+
+      const key = `${record.linkId}_${record.linkTin}`;
+      try {
+        localStorage.setItem(`${STORAGE_PREFIX}${key}`, JSON.stringify(record));
+      } catch (err) {
+        console.warn("Could not save TCC record to localStorage:", err);
+      }
+
+      const finalUrl = buildTccUrl(record.linkId, record.linkTin);
+      document.getElementById("generated-link-input").value = finalUrl;
+      document.getElementById("open-generated-link").href = finalUrl;
+      document.getElementById("copy-link-btn").textContent = "Copy Link";
+      document.getElementById("link-output-box").hidden = false;
+    });
+
+    document.getElementById("copy-link-btn").addEventListener("click", async () => {
+      const input = document.getElementById("generated-link-input");
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch {
+        input.select();
+        document.execCommand("copy");
+      }
+      document.getElementById("copy-link-btn").textContent = "Copied";
+    });
+  </script>
+</body>
+</html>

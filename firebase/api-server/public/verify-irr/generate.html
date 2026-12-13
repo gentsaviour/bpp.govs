@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FASTME Profile Editor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #f2f2f2; min-height: 100vh; padding: 24px 15px; display: flex; justify-content: center; }
+    [hidden] { display: none !important; }
+    .edit-panel { width: 100%; max-width: 720px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+    .panel-header { border-bottom: 2px solid #e1e4e8; padding-bottom: 12px; margin-bottom: 20px; }
+    .panel-header h2 { font-size: 20px; color: #1a1a1a; }
+    .panel-header p { font-size: 12px; color: #666; margin-top: 4px; }
+    .form-section { margin-bottom: 20px; }
+    .section-title { font-size: 13px; font-weight: bold; color: #00873d; text-transform: uppercase; margin-bottom: 12px; border-bottom: 1px solid #eaeaea; padding-bottom: 4px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .full-width { grid-column: span 1 !important; } }
+    .full-width { grid-column: span 2; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #4a5568; }
+    .form-group input, .form-group textarea { padding: 8px 10px; border: 1px solid #b5b5b5; border-radius: 4px; font-size: 13px; outline: none; }
+    .form-group input:focus, .form-group textarea:focus { border-color: #00873d; }
+    .form-group textarea { resize: vertical; min-height: 54px; }
+    .btn-primary { background: #00873d; color: #fff; border: 0; border-radius: 5px; padding: 11px 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: #006837; }
+    .btn-secondary { background: #1f2937; color: #fff; border: 0; border-radius: 5px; padding: 10px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .save-status { min-height: 18px; margin-top: 10px; color: #374151; font-size: 12px; line-height: 1.45; }
+    .save-status.error { color: #a12622; }
+    .link-output-box { margin-top: 20px; padding: 16px; border: 1px solid #b7dfc7; background: #f2fbf5; border-radius: 6px; }
+    .link-output-box label { display: block; font-size: 12px; font-weight: 700; color: #006837; margin-bottom: 8px; }
+    .link-row { display: flex; gap: 8px; }
+    .link-row input { flex: 1; padding: 9px 10px; border: 1px solid #9ecaa9; border-radius: 4px; background: #fff; font-size: 12px; }
+    .link-hint { margin-top: 8px; font-size: 12px; color: #374151; }
+    .link-hint a { color: #00873d; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <section class="edit-panel">
+    <div class="panel-header">
+      <h2>FASTME Profile Editor</h2>
+      <p>Sign in to save your details and generate a shareable profile link.</p>
+    </div>
+
+    <form id="profile-form">
+      <div class="form-section">
+        <div class="section-title">Logo & Header Branding</div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="input-logo-url">Logo Image URL</label>
+            <input type="text" id="input-logo-url" maxlength="2048" placeholder="https://example.com/logo.png">
+          </div>
+          <div class="form-group">
+            <label for="input-brand-name">Company Brand Name (Header — press Enter to break line)</label>
+            <textarea id="input-brand-name" rows="2" maxlength="120">FASTME
+SOFTWARE</textarea>
+          </div>
+          <div class="form-group">
+            <label for="input-brand-web">Website / Subtitle</label>
+            <input type="text" id="input-brand-web" maxlength="200" value="www.fastme.software">
+          </div>
+          <div class="form-group full-width">
+            <label for="input-banner-text">Green Background Banner Text</label>
+            <input type="text" id="input-banner-text" maxlength="200" value="FASTME VERIFICATION DETAILS">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Company Profile Details</div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="input-comp-name">Name of Company (CN)</label>
+            <input type="text" id="input-comp-name" maxlength="120" value="SEMEC AGENCIES NIGERIA LIMITED" required>
+          </div>
+          <div class="form-group full-width">
+            <label for="input-comp-type">Ownership/Company Type</label>
+            <input type="text" id="input-comp-type" maxlength="120" value="Nigeria Owned / Private Company Limited by Shares" required>
+          </div>
+          <div class="form-group">
+            <label for="input-reg-num">Company Reg. Number (RcNo)</label>
+            <input type="text" id="input-reg-num" maxlength="40" value="3479073" required>
+          </div>
+          <div class="form-group">
+            <label for="input-exp-date">Expiry Date</label>
+            <input type="text" id="input-exp-date" maxlength="40" value="December-31-2025" required>
+          </div>
+          <div class="form-group">
+            <label for="input-ref-num">Reference Number (RefNo)</label>
+            <input type="text" id="input-ref-num" maxlength="40" value="0000-0001-2414" required>
+          </div>
+          <div class="form-group">
+            <label for="input-bpp-id">BPPID</label>
+            <input type="text" id="input-bpp-id" maxlength="40" value="005-9736">
+          </div>
+          <div class="form-group full-width">
+            <label for="input-tin">TIN</label>
+            <input type="text" id="input-tin" maxlength="40" value="00542320-0001">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Verification Statuses</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-firs">FIRS Status</label>
+            <input type="text" id="input-firs" maxlength="300" value="Compliant">
+          </div>
+          <div class="form-group">
+            <label for="input-pencom">PENCOM Status</label>
+            <input type="text" id="input-pencom" maxlength="500" value="Compliant with 3 personnel, as obtained from PENCOM.">
+          </div>
+          <div class="form-group">
+            <label for="input-nsitf">NSITF Status</label>
+            <input type="text" id="input-nsitf" maxlength="300" value="Compliant">
+          </div>
+          <div class="form-group">
+            <label for="input-itf">ITF Status</label>
+            <input type="text" id="input-itf" maxlength="300" value="Compliant">
+          </div>
+          <div class="form-group full-width">
+            <label for="input-categories">Business Categories</label>
+            <textarea id="input-categories" maxlength="1000">Construction, procurement, Engineering and consultants</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Footer & Public Search Link</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-gen-date">Generated on</label>
+            <input type="text" id="input-gen-date" maxlength="40" value="Jan-15-2024">
+          </div>
+          <div class="form-group">
+            <label for="input-time-fetched">Time Fetched</label>
+            <input type="text" id="input-time-fetched" maxlength="80" value="">
+          </div>
+          <div class="form-group">
+            <label for="input-search-label">Footer Button Label</label>
+            <input type="text" id="input-search-label" maxlength="100" value="View in Public Search">
+          </div>
+          <div class="form-group">
+            <label for="input-search-url">Public Search Target URL (Hidden until clicked)</label>
+            <input type="text" id="input-search-url" maxlength="2048" placeholder="https://example.com/search">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" id="save-button">Save</button>
+      <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="link-output-box" id="link-output-box" hidden>
+        <label for="generated-link-input">Shareable profile link</label>
+      <div class="link-row">
+        <input type="text" id="generated-link-input" readonly>
+        <button type="button" class="btn-secondary" id="copy-link-btn">Copy Link</button>
+      </div>
+      <p class="link-hint">
+        <a id="open-generated-link" href="#" target="_blank" rel="noopener">Open verification page</a>
+      </p>
+    </div>
+  </section>
+
+  <script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { addDoc, collection, doc, getDoc, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { auth, db } from "../../../firebase/configure.js";
+
+    const form = document.getElementById('profile-form');
+    const saveButton = document.getElementById('save-button');
+    const saveStatus = document.getElementById('save-status');
+    const query = new URLSearchParams(window.location.search);
+    const profileId = query.get('profile');
+    const editing = query.get('edit') === '1' && Boolean(profileId);
+    const fields = [
+      ['logoUrl', 'input-logo-url'],
+      ['brandName', 'input-brand-name'],
+      ['brandWeb', 'input-brand-web'],
+      ['bannerText', 'input-banner-text'],
+      ['companyName', 'input-comp-name'],
+      ['companyType', 'input-comp-type'],
+      ['regNumber', 'input-reg-num'],
+      ['expiryDate', 'input-exp-date'],
+      ['refNumber', 'input-ref-num'],
+      ['bppId', 'input-bpp-id'],
+      ['tin', 'input-tin'],
+      ['firs', 'input-firs'],
+      ['pencom', 'input-pencom'],
+      ['nsitf', 'input-nsitf'],
+      ['itf', 'input-itf'],
+      ['categories', 'input-categories'],
+      ['genDate', 'input-gen-date'],
+      ['timeFetched', 'input-time-fetched'],
+      ['searchLabel', 'input-search-label'],
+      ['searchUrl', 'input-search-url']
+    ];
+
+    function waitForAuth() {
+      if (auth.currentUser) return Promise.resolve(auth.currentUser);
+      return new Promise((resolve, reject) => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+          unsubscribe();
+          resolve(user);
+        }, reject);
+      });
+    }
+
+    function readForm() {
+      return Object.fromEntries(fields.map(([key, id]) => [
+        key,
+        document.getElementById(id).value.trim()
+      ]));
+    }
+
+    function fillForm(data) {
+      for (const [key, id] of fields) {
+        if (typeof data[key] === 'string') document.getElementById(id).value = data[key];
+      }
+    }
+
+    function redirectToLogin(preserveDraft = true) {
+      if (preserveDraft) {
+        try {
+          sessionStorage.setItem('companyProfileDraft', JSON.stringify(readForm()));
+        } catch (error) {
+          console.error('Could not preserve the profile draft.', error);
+          saveStatus.textContent = 'Could not preserve your entries. Keep this page open and sign in in another tab.';
+          saveStatus.classList.add('error');
+          return;
+        }
+      }
+      const loginUrl = new URL('../../../../login', window.location.href);
+      loginUrl.searchParams.set('returnTo', window.location.pathname + window.location.search);
+      window.location.replace(loginUrl);
+    }
+
+    function profileRecord(data, user) {
+      return {
+        logoUrl: data.logoUrl,
+        brandName: data.brandName,
+        brandWeb: data.brandWeb,
+        bannerText: data.bannerText,
+        companyName: data.companyName,
+        companyType: data.companyType,
+        regNumber: data.regNumber,
+        expiryDate: data.expiryDate,
+        refNumber: data.refNumber,
+        bppId: data.bppId,
+        tin: data.tin,
+        firs: data.firs,
+        pencom: data.pencom,
+        nsitf: data.nsitf,
+        itf: data.itf,
+        categories: data.categories,
+        genDate: data.genDate,
+        timeFetched: data.timeFetched,
+        searchLabel: data.searchLabel || 'View in Public Search',
+        searchUrl: data.searchUrl,
+        ownerUid: user.uid,
+        published: true
+      };
+    }
+
+    function shareUrl(id, data) {
+      const params = new URLSearchParams();
+      params.set('qrcodeData', id);
+      params.set('BPPID', data.bppId);
+      params.set('RefNo', data.refNumber);
+      params.set('CN', data.companyName);
+      params.set('RcNo', data.regNumber);
+      params.set('TIN', data.tin);
+      const pageUrl = new URL('../qrcodeData', window.location.href);
+      pageUrl.search = params.toString();
+      return pageUrl;
+    }
+
+    if (!editing) {
+      try {
+        const draft = sessionStorage.getItem('companyProfileDraft');
+        if (draft) {
+          fillForm(JSON.parse(draft));
+          sessionStorage.removeItem('companyProfileDraft');
+        }
+      } catch (error) {
+        console.error('Could not restore the profile draft.', error);
+        saveStatus.textContent = 'Could not restore your previous entries. Please review the fields before saving.';
+        saveStatus.classList.add('error');
+      }
+    }
+
+    if (editing) {
+      try {
+        const user = await waitForAuth();
+        if (!user || user.isAnonymous) {
+          redirectToLogin(false);
+        } else {
+          const snapshot = await getDoc(doc(db, 'companyProfiles', profileId));
+          if (!snapshot.exists() || snapshot.data().ownerUid !== user.uid) {
+            saveStatus.textContent = 'This profile could not be found or you do not have permission to edit it.';
+            saveStatus.classList.add('error');
+            saveButton.disabled = true;
+          } else {
+            fillForm(snapshot.data());
+            document.querySelector('.panel-header h2').textContent = 'Edit FASTME Profile';
+            saveButton.textContent = 'Save changes';
+          }
+        }
+      } catch (error) {
+        console.error('Could not load the profile for editing.', error);
+        saveStatus.textContent = `Could not load this profile (${error.code || 'unknown error'}). Check your connection and Firestore rules.`;
+        saveStatus.classList.add('error');
+        saveButton.disabled = true;
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const buttonText = saveButton.textContent;
+      saveButton.disabled = true;
+      saveStatus.classList.remove('error');
+      saveStatus.textContent = 'Saving profile…';
+      try {
+        const user = await waitForAuth();
+        if (!user || user.isAnonymous) {
+          redirectToLogin();
+          return;
+        }
+
+        const data = readForm();
+        const record = profileRecord(data, user);
+        let savedId = profileId;
+        if (editing) {
+          await updateDoc(doc(db, 'companyProfiles', profileId), record);
+        } else {
+          record.createdAt = serverTimestamp();
+          const saved = await addDoc(collection(db, 'companyProfiles'), record);
+          savedId = saved.id;
+        }
+
+        const pageUrl = shareUrl(savedId, data);
+        document.getElementById('generated-link-input').value = pageUrl.href;
+        document.getElementById('open-generated-link').href = pageUrl.href;
+        document.getElementById('copy-link-btn').textContent = 'Copy Link';
+        document.getElementById('link-output-box').hidden = false;
+        saveStatus.textContent = editing ? 'Profile updated.' : 'Profile saved and ready to share.';
+      } catch (error) {
+        console.error('Could not save the company profile.', error);
+        const code = error.code || 'unknown error';
+        const detail = code === 'permission-denied'
+          ? 'This account cannot edit this profile, or the Firestore rules are not deployed.'
+          : code === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.'
+            ? 'The Firebase Web API key is invalid. Replace it with the Web app config from Firebase project settings.'
+            : `Firebase returned ${code}. Check Email/Password sign-in and Firestore setup.`;
+        saveStatus.textContent = `Could not save: ${detail}`;
+        saveStatus.classList.add('error');
+      } finally {
+        saveButton.disabled = false;
+        if (editing) saveButton.textContent = buttonText;
+      }
+    });
+
+    document.getElementById('copy-link-btn').addEventListener('click', async () => {
+      const input = document.getElementById('generated-link-input');
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch (error) {
+        console.error('Could not copy the share link.', error);
+        input.select();
+        document.execCommand('copy');
+      }
+      document.getElementById('copy-link-btn').textContent = 'Copied';
+    });
+  </script>
+</body>
+</html>

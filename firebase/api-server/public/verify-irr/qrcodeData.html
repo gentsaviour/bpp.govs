@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPP Y Verification Details</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #f2f2f2; min-height: 100vh; padding: 20px 15px; display: flex; justify-content: center; align-items: flex-start; }
+    [hidden] { display: none !important; }
+    .certificate-card { width: 100%; max-width: 630px; background: #fff; border: 5px solid #00873d; padding: 18px 18px 14px; box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+    .header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; min-height: 65px; gap: 12px; }
+    .logo-box { max-width: 160px; min-width: 80px; display: flex; align-items: center; }
+    .logo-box img { max-height: 55px; max-width: 100%; object-fit: contain; }
+    .logo-fallback { font-size: 26px; font-weight: 800; color: #000; letter-spacing: 1px; }
+    .brand-box { text-align: right; }
+    .brand-name {
+      color: #006837;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      white-space: pre-line;
+    }
+    .brand-sub { font-size: 10.5px; font-weight: bold; color: #000; margin-top: 3px; word-break: break-all; }
+    .green-banner { background: #00933b; color: #fff; text-align: center; font-weight: 800; font-size: 14.5px; padding: 7px 4px; letter-spacing: .4px; margin-bottom: 12px; text-transform: uppercase; }
+    .table-box { border: 1px solid #b5b5b5; margin-bottom: 12px; }
+    .table-row { border-bottom: 1px solid #b5b5b5; padding: 6px 8px; }
+    .table-row:last-child { border-bottom: none; }
+    .label-tag { color: #777; font-size: 8px; font-weight: bold; text-transform: uppercase; margin-bottom: 2px; letter-spacing: .15px; }
+    .val-text { color: #000; font-size: 11px; line-height: 1.3; word-break: break-word; }
+    .val-bold { font-weight: bold; }
+    .val-italic { font-style: italic; }
+    .col-row { display: flex; padding: 0; }
+    .col-item { flex: 1; min-width: 0; padding: 6px 8px; border-right: 1px solid #b5b5b5; }
+    .col-item:last-child { border-right: none; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 9.5px; color: #333; margin-top: 8px; }
+    .footer-meta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .public-search-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #333;
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .public-search-btn:hover { color: #00873d; }
+    .empty-msg { color: #a12622; font-size: 13px; padding: 20px; background: #fff; border: 1px solid #e0b4b4; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="empty-msg" id="invalid-msg" hidden>Invalid or missing verification link.</div>
+
+  <section class="certificate-card" id="certificate-view" hidden>
+    <header class="header-row">
+      <div class="logo-box" id="logo-display-container">
+        <span class="logo-fallback">LOGO</span>
+      </div>
+      <div class="brand-box">
+        <h1 class="brand-name" id="display-brand-name">FASTME
+SOFTWARE</h1>
+        <div class="brand-sub" id="display-brand-web">www.fastme.software</div>
+      </div>
+    </header>
+
+    <div class="green-banner" id="display-banner-text">FASTME VERIFICATION DETAILS</div>
+
+    <div class="table-box">
+      <div class="table-row">
+        <div class="label-tag">Name of Company</div>
+        <div class="val-text val-bold" id="display-comp-name"></div>
+      </div>
+      <div class="table-row">
+        <div class="label-tag">Ownership/Company Type</div>
+        <div class="val-text val-italic" id="display-comp-type"></div>
+      </div>
+      <div class="table-row col-row">
+        <div class="col-item">
+          <div class="label-tag">Company Reg. Number</div>
+          <div class="val-text val-bold" id="display-reg-num"></div>
+        </div>
+        <div class="col-item">
+          <div class="label-tag">Expiry Date</div>
+          <div class="val-text" id="display-exp-date"></div>
+        </div>
+        <div class="col-item">
+          <div class="label-tag">Reference Number</div>
+          <div class="val-text" id="display-ref-num"></div>
+        </div>
+      </div>
+      <div class="table-row">
+        <div class="label-tag">FIRS Status</div>
+        <div class="val-text" id="display-firs"></div>
+      </div>
+      <div class="table-row">
+        <div class="label-tag">PENCOM Status</div>
+        <div class="val-text" id="display-pencom"></div>
+      </div>
+      <div class="table-row">
+        <div class="label-tag">NSITF Status</div>
+        <div class="val-text" id="display-nsitf"></div>
+      </div>
+      <div class="table-row">
+        <div class="label-tag">ITF Status</div>
+        <div class="val-text" id="display-itf"></div>
+      </div>
+      <div class="table-row">
+        <div class="label-tag">Business Categories</div>
+        <div class="val-text" id="display-categories"></div>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div class="footer-meta">
+        <div>Generated on: <span id="display-gen-date"></span></div>
+        <div>Time Fetched: <span id="display-time-fetched"></span></div>
+      </div>
+      <div>
+        <button type="button" class="public-search-btn" id="public-search-btn">View in Public Search</button>
+      </div>
+    </footer>
+  </section>
+
+  <script type="module">
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { db } from "../../../firebase/configure.js";
+
+    const STORAGE_PREFIX = 'fastme_qr_record_';
+    let hasRendered = false;
+
+    function normalizeSingleQueryParams() {
+      const rawParams = new URLSearchParams(window.location.search);
+      const cleanParams = new URLSearchParams();
+
+      for (const [key, value] of rawParams.entries()) {
+        if (!cleanParams.has(key)) {
+          cleanParams.set(key, value);
+        }
+      }
+
+      if (rawParams.toString() !== cleanParams.toString()) {
+        const cleanUrl = `${window.location.pathname}?${cleanParams.toString()}`;
+        window.history.replaceState(null, '', cleanUrl);
+      }
+
+      return cleanParams;
+    }
+
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function renderProfile(saved, query) {
+      const data = {
+        logoUrl: saved.logoUrl || '',
+        brandName: saved.brandName || 'FASTME\nSOFTWARE',
+        brandWeb: saved.brandWeb || 'www.fastme.software',
+        bannerText: saved.bannerText || 'FASTME VERIFICATION DETAILS',
+        compName: saved.companyName || saved.compName || query.get('CN') || '',
+        compType: saved.companyType || saved.compType || '',
+        regNum: saved.regNumber || saved.regNum || query.get('RcNo') || '',
+        expDate: saved.expiryDate || saved.expDate || '',
+        refNum: saved.refNumber || saved.refNum || query.get('RefNo') || '',
+        bppId: saved.bppId || query.get('BPPID') || '',
+        tin: saved.tin || query.get('TIN') || '',
+        firs: saved.firs || '',
+        pencom: saved.pencom || '',
+        nsitf: saved.nsitf || '',
+        itf: saved.itf || '',
+        categories: saved.categories || '',
+        genDate: saved.genDate || '',
+        timeFetched: saved.timeFetched || new Date().toLocaleString(),
+        searchLabel: saved.searchLabel || 'View in Public Search',
+        searchUrl: safeHttpUrl(saved.searchUrl || '')
+      };
+
+      const logoContainer = document.getElementById('logo-display-container');
+      logoContainer.replaceChildren();
+      const logoUrl = safeHttpUrl(data.logoUrl);
+      if (logoUrl) {
+        const img = document.createElement('img');
+        img.src = logoUrl;
+        img.alt = 'Logo';
+        img.onerror = () => {
+          logoContainer.replaceChildren();
+          const fallback = document.createElement('span');
+          fallback.className = 'logo-fallback';
+          fallback.textContent = 'LOGO';
+          logoContainer.appendChild(fallback);
+        };
+        logoContainer.appendChild(img);
+      } else {
+        const fallback = document.createElement('span');
+        fallback.className = 'logo-fallback';
+        fallback.textContent = 'LOGO';
+        logoContainer.appendChild(fallback);
+      }
+
+      document.getElementById('display-brand-name').textContent = data.brandName;
+      document.getElementById('display-brand-web').textContent = data.brandWeb;
+      document.getElementById('display-banner-text').textContent = data.bannerText;
+      document.getElementById('display-comp-name').textContent = data.compName;
+      document.getElementById('display-comp-type').textContent = data.compType;
+      document.getElementById('display-reg-num').textContent = data.regNum;
+      document.getElementById('display-exp-date').textContent = data.expDate;
+      document.getElementById('display-ref-num').textContent = data.refNum;
+      document.getElementById('display-firs').textContent = data.firs;
+      document.getElementById('display-pencom').textContent = data.pencom;
+      document.getElementById('display-nsitf').textContent = data.nsitf;
+      document.getElementById('display-itf').textContent = data.itf;
+      document.getElementById('display-categories').textContent = data.categories;
+      document.getElementById('display-gen-date').textContent = data.genDate;
+      document.getElementById('display-time-fetched').textContent = data.timeFetched;
+
+      const searchBtn = document.getElementById('public-search-btn');
+      searchBtn.textContent = data.searchLabel;
+      searchBtn.hidden = !data.searchUrl;
+      searchBtn.addEventListener('click', () => {
+        if (data.searchUrl) window.open(data.searchUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('certificate-view').hidden = false;
+    }
+
+    async function init() {
+      if (hasRendered) return;
+      hasRendered = true;
+
+      const query = normalizeSingleQueryParams();
+      const qrToken = (query.get('qrcodeData') || query.get('profile') || '').trim();
+
+      if (!qrToken && !query.has('CN') && !query.has('RcNo')) {
+        document.getElementById('invalid-msg').hidden = false;
+        return;
+      }
+
+      let saved = {};
+      let firebaseReadFailed = false;
+      let firebaseProfileNotFound = false;
+      if (qrToken) {
+        try {
+          if (/^[A-Za-z0-9]{20}$/.test(qrToken)) {
+            const snapshot = await getDoc(doc(db, 'companyProfiles', qrToken));
+            if (snapshot.exists() && snapshot.data().published === true) {
+              saved = snapshot.data();
+            } else {
+              firebaseProfileNotFound = true;
+            }
+          }
+        } catch (error) {
+          firebaseReadFailed = true;
+          console.error('Could not load the shared profile from Firebase.', error);
+        }
+
+        if (firebaseProfileNotFound) {
+          document.getElementById('invalid-msg').textContent = 'This profile could not be found. Check the link or try again later.';
+          document.getElementById('invalid-msg').hidden = false;
+          return;
+        }
+
+        if (!Object.keys(saved).length) {
+          try {
+            const raw = localStorage.getItem(`${STORAGE_PREFIX}${qrToken}`);
+            if (raw) saved = JSON.parse(raw);
+          } catch (error) {
+            console.warn('Could not read the cached profile.', error);
+          }
+        }
+
+        if (!Object.keys(saved).length && firebaseReadFailed) {
+          document.getElementById('invalid-msg').textContent = 'Could not load this profile from Firebase. Please check your connection and try again.';
+          document.getElementById('invalid-msg').hidden = false;
+          return;
+        }
+
+        if (!Object.keys(saved).length && !query.has('CN') && !query.has('RcNo')) {
+          document.getElementById('invalid-msg').textContent = 'This profile could not be found. Check the link or try again later.';
+          document.getElementById('invalid-msg').hidden = false;
+          return;
+        }
+      }
+
+      renderProfile(saved, query);
+    }
+
+    init().catch((error) => {
+      console.error('Could not initialize the shared profile.', error);
+      const message = document.getElementById('invalid-msg');
+      message.textContent = 'Could not load this profile. Please check your connection and try again.';
+      message.hidden = false;
+    });
+  </script>
+</body>
+</html>

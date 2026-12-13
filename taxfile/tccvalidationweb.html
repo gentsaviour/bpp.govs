@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASTME EServices Portal - TCC Validation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Header Section */
+        .top-header {
+            background-color: #e6e7e8;
+            padding: 15px 30px 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .logo-img {
+            max-height: 44px;
+            max-width: 180px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .banner-logo-img {
+            max-height: 68px;
+            max-width: 260px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-acronym {
+            font-size: 32px;
+            font-weight: 900;
+            color: #7f8285;
+            letter-spacing: -1px;
+            line-height: 1;
+            border-bottom: 3px solid #d9232e;
+            padding-bottom: 2px;
+        }
+
+        .logo-text {
+            font-size: 9px;
+            font-weight: 700;
+            color: #d9232e;
+            line-height: 1.1;
+            text-transform: uppercase;
+            white-space: pre-line;
+        }
+
+        .tagline {
+            color: #8b0000;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .header-line {
+            width: 45%;
+            height: 1px;
+            background-color: #cccccc;
+            margin-top: 15px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #3a3a3a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            height: 36px;
+        }
+
+        .nav-links {
+            display: flex;
+            height: 100%;
+        }
+
+        .nav-links a {
+            color: #cccccc;
+            text-decoration: none;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            height: 100%;
+        }
+
+        .nav-links a.active {
+            background-color: #e60000;
+            color: #ffffff;
+        }
+
+        .nav-links a:hover:not(.active) {
+            background-color: #4d4d4d;
+        }
+
+        .user-status {
+            color: #ffffff;
+            font-size: 12px;
+        }
+
+        /* Sub-header Portal Title */
+        .portal-banner {
+            padding: 15px 15px 10px 15px;
+        }
+
+        .portal-banner h2 {
+            color: #8b0000;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .portal-banner p {
+            color: #8b0000;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* Main Validation Card */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            padding: 10px 20px 50px 20px;
+        }
+
+        .empty-state-box {
+            width: 100%;
+            max-width: 960px;
+            border: 1px solid #dddddd;
+            border-radius: 4px;
+            background-color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            color: #666666;
+            font-size: 13px;
+        }
+
+        .validation-card {
+            width: 100%;
+            max-width: 960px;
+            border: 1px solid #dddddd;
+            border-radius: 4px;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #f5f5f5;
+            padding: 12px 20px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .card-header-title {
+            font-size: 13px;
+            color: #333333;
+            margin-bottom: 4px;
+        }
+
+        .return-link-list {
+            list-style-type: disc;
+            margin-left: 18px;
+        }
+
+        .return-link-list a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .return-link-list a:hover {
+            text-decoration: underline;
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        /* Inner Logo Banner */
+        .inner-logo-banner {
+            background-color: #f0f0f0;
+            border: 1px solid #e2e2e2;
+            height: 95px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Data Table */
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .details-table td {
+            border: 1px solid #e0e0e0;
+            padding: 11px 12px;
+            vertical-align: middle;
+        }
+
+        .details-table tr:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+
+        .details-table tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        .col-label {
+            width: 26%;
+            font-weight: 700;
+            color: #222222;
+        }
+
+        .col-val {
+            width: 24.66%;
+            color: #333333;
+        }
+
+        .bold-val {
+            font-weight: 700;
+            color: #222222;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="top-header" id="site-header" hidden>
+        <div class="logo-area">
+            <div class="logo-box">
+                <img class="logo-img" id="header-logo-img" alt="" hidden />
+                <div class="logo-acronym" id="header-logo-acronym"></div>
+                <div class="logo-text" id="header-logo-text"></div>
+            </div>
+            <div class="tagline" id="header-tagline"></div>
+        </div>
+        <div class="header-line"></div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="site-navbar" hidden>
+        <div class="nav-links">
+            <a href="#" class="active" id="nav-home-link"></a>
+            <a href="#" id="nav-admin-link"></a>
+        </div>
+        <div class="user-status" id="user-status-text"></div>
+    </nav>
+
+    <!-- Portal Sub-header -->
+    <div class="portal-banner" id="portal-banner" hidden>
+        <h2 id="portal-title"></h2>
+        <p id="portal-subtitle"></p>
+    </div>
+
+    <!-- Main Content Card -->
+    <main class="main-container">
+        <div class="empty-state-box" id="empty-state"></div>
+
+        <div class="validation-card" id="validation-card" hidden>
+            <div class="card-header">
+                <div class="card-header-title" id="card-header-title"></div>
+                <ul class="return-link-list">
+                    <li><a href="#" id="return-back-link"></a></li>
+                </ul>
+            </div>
+
+            <div class="card-body">
+                <!-- Center Logo Box -->
+                <div class="inner-logo-banner">
+                    <div class="logo-box" style="margin-bottom: 0;">
+                        <img class="banner-logo-img" id="inner-logo-img" alt="" hidden />
+                        <div class="logo-acronym" id="inner-logo-acronym"></div>
+                        <div class="logo-text" id="inner-logo-text"></div>
+                    </div>
+                </div>
+
+                <!-- Information Table -->
+                <table class="details-table">
+                    <tr>
+                        <td class="col-label">Name of Company</td>
+                        <td colspan="3" id="view-company-name"></td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Office Issued</td>
+                        <td colspan="3" id="view-office-issued"></td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Date Issued</td>
+                        <td colspan="3" id="view-date-issued"></td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Expiry Date</td>
+                        <td colspan="3" id="view-expiry-date"></td>
+                    </tr>
+                    <tr>
+                        <td class="col-label"></td>
+                        <td class="col-val bold-val" id="view-assess-1-label"></td>
+                        <td class="col-val bold-val" id="view-assess-2-label"></td>
+                        <td class="col-val bold-val" id="view-assess-3-label"></td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Revenue</td>
+                        <td class="col-val bold-val" id="view-rev-1"></td>
+                        <td class="col-val bold-val" id="view-rev-2"></td>
+                        <td class="col-val bold-val" id="view-rev-3"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const STORAGE_PREFIX = "fsm_tcc_record_";
+
+        function formatServiceLines(raw) {
+            return (raw || "")
+                .split("|")
+                .map((part) => part.trim())
+                .filter(Boolean)
+                .join("\n");
+        }
+
+        function applyLogo(imgEl, acronymEl, textEl, url, acronym, serviceRaw) {
+            const trimmedUrl = (url || "").trim();
+            if (trimmedUrl) {
+                imgEl.src = trimmedUrl;
+                imgEl.alt = acronym || "Logo";
+                imgEl.hidden = false;
+                acronymEl.hidden = true;
+                textEl.hidden = true;
+                imgEl.onerror = () => {
+                    imgEl.hidden = true;
+                    acronymEl.hidden = false;
+                    textEl.hidden = false;
+                };
+            } else {
+                imgEl.hidden = true;
+                acronymEl.hidden = false;
+                textEl.hidden = false;
+            }
+            acronymEl.textContent = acronym || "";
+            textEl.textContent = formatServiceLines(serviceRaw);
+        }
+
+        function renderTccValidation(data) {
+            applyLogo(
+                document.getElementById("header-logo-img"),
+                document.getElementById("header-logo-acronym"),
+                document.getElementById("header-logo-text"),
+                data.logoUrl,
+                data.logoAcronym,
+                data.headerService
+            );
+
+            applyLogo(
+                document.getElementById("inner-logo-img"),
+                document.getElementById("inner-logo-acronym"),
+                document.getElementById("inner-logo-text"),
+                data.bannerLogoUrl || data.logoUrl,
+                data.logoAcronym,
+                data.innerService
+            );
+
+            document.getElementById("header-tagline").textContent = data.tagline || "";
+
+            document.getElementById("nav-home-link").textContent = data.navHome || "";
+            document.getElementById("nav-admin-link").textContent = data.navAdmin || "";
+            document.getElementById("user-status-text").textContent = data.userStatus || "";
+
+            document.getElementById("portal-title").textContent = data.portalTitle || "";
+            document.getElementById("portal-subtitle").textContent = data.portalSubtitle || "";
+            document.getElementById("card-header-title").textContent = data.cardTitle || "";
+            document.getElementById("return-back-link").textContent = data.returnText || "";
+
+            document.getElementById("view-company-name").textContent = data.companyName || "";
+            document.getElementById("view-office-issued").textContent = data.officeIssued || "";
+            document.getElementById("view-date-issued").textContent = data.dateIssued || "";
+            document.getElementById("view-expiry-date").textContent = data.expiryDate || "";
+
+            document.getElementById("view-assess-1-label").textContent = data.assess1Label || "";
+            document.getElementById("view-assess-2-label").textContent = data.assess2Label || "";
+            document.getElementById("view-assess-3-label").textContent = data.assess3Label || "";
+
+            document.getElementById("view-rev-1").textContent = data.rev1 || "";
+            document.getElementById("view-rev-2").textContent = data.rev2 || "";
+            document.getElementById("view-rev-3").textContent = data.rev3 || "";
+
+            document.getElementById("empty-state").hidden = true;
+            document.getElementById("site-header").hidden = false;
+            document.getElementById("site-navbar").hidden = false;
+            document.getElementById("portal-banner").hidden = false;
+            document.getElementById("validation-card").hidden = false;
+        }
+
+        document.getElementById("nav-home-link").addEventListener("click", (e) => {
+            e.preventDefault();
+            document.getElementById("nav-home-link").classList.add("active");
+            document.getElementById("nav-admin-link").classList.remove("active");
+        });
+
+        document.getElementById("nav-admin-link").addEventListener("click", (e) => {
+            e.preventDefault();
+            document.getElementById("nav-admin-link").classList.add("active");
+            document.getElementById("nav-home-link").classList.remove("active");
+        });
+
+        document.getElementById("return-back-link").addEventListener("click", (e) => {
+            e.preventDefault();
+            if (window.history.length > 1) {
+                window.history.back();
+            }
+        });
+
+        (function initFromGeneratedLink() {
+            const params = new URLSearchParams(window.location.search);
+            const idVal = (params.get("id") || "").trim();
+            const tinVal = (params.get("tin") || "").trim();
+
+            if (!idVal || !tinVal) {
+                return;
+            }
+
+            let saved = null;
+            try {
+                const raw = localStorage.getItem(`${STORAGE_PREFIX}${idVal}_${tinVal}`);
+                if (raw) saved = JSON.parse(raw);
+            } catch (err) {
+                console.warn("Could not read saved TCC record:", err);
+            }
+
+            if (!saved) {
+                return;
+            }
+
+            renderTccValidation(saved);
+        })();
+    </script>
+</body>
+</html>
