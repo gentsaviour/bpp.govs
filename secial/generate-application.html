@@ -278,7 +278,7 @@
       params.set("CN", record.name);
       params.set("RcNo", record.rcNumber);
 
-      const url = new URL("/secial/application_2.html", window.location.href);
+      const url = new URL("application_2.html", window.location.href);
       url.search = params.toString();
 
       const finalUrl = url.toString();
