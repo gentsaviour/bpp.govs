@@ -170,7 +170,7 @@ SOFTWARE</textarea>
   <script type="module">
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { addDoc, collection, doc, getDoc, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { auth, db } from "../../../configure.js";
+    import { auth, db } from "../../../firebase/configure.js";
 
     const form = document.getElementById('profile-form');
     const saveButton = document.getElementById('save-button');
@@ -235,7 +235,7 @@ SOFTWARE</textarea>
           return;
         }
       }
-      const loginUrl = new URL('../../../../login.html', window.location.href);
+      const loginUrl = new URL('../../../login.html', window.location.href);
       loginUrl.searchParams.set('returnTo', window.location.pathname + window.location.search);
       window.location.replace(loginUrl);
     }
