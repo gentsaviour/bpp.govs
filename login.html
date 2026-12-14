@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,4 +145,152 @@
     });
   </script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin login | BPP &amp; GOVS</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      place-items: center;
+      background: #f3f6f4;
+      color: #17231d;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 430px;
+      padding: 30px;
+      border: 1px solid #e0e6e1;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 8px 26px rgba(27, 55, 38, .07);
+    }
+    .brand { margin: 0 0 22px; color: #18263a; font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+    h1 { margin: 0; font-size: 26px; }
+    .intro { margin: 8px 0 22px; color: #66736b; font-size: 14px; line-height: 1.5; }
+    label { display: block; margin: 15px 0 7px; color: #34443a; font-size: 13px; font-weight: 700; }
+    input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #cfd8d1;
+      border-radius: 7px;
+      font: inherit;
+    }
+    input:focus { border-color: #18263a; outline: 3px solid rgba(24,38,58,.14); }
+    button {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 21px;
+      border: 0;
+      border-radius: 7px;
+      background: #18263a;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+    button:disabled { cursor: wait; opacity: .65; }
+    .status { min-height: 20px; margin: 12px 0 0; color: #58665e; font-size: 13px; line-height: 1.45; }
+    .status.error { color: #a12622; }
+    .switch { margin: 20px 0 0; text-align: center; color: #58665e; font-size: 13px; }
+    a { color: #18263a; }
+    .home { display: inline-block; margin-top: 18px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">BPP &amp; GOVS — ADMIN</p>
+    <h1 id="page-title">Welcome back</h1>
+    <p class="intro">Admin access for managing BPP and GOVS records.</p>
+    <form id="auth-form">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+      <button id="submit-button" type="submit">login</button>
+      <p class="status" id="auth-status" role="status" aria-live="polite"></p>
+    </form>
+   <!-- <p class="switch"><span id="switch-copy">Don't have an account?</span> <a href="#" id="switch-mode">Create account</a></p> -->
+    <a class="home" href="./">← Back to home</a>
+  </main>
+  <script type="module">
+    import {
+      createUserWithEmailAndPassword,
+      onAuthStateChanged,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { auth } from "./firebase/configure.js";
+
+    const form = document.getElementById("auth-form");
+    const status = document.getElementById("auth-status");
+    const submitButton = document.getElementById("submit-button");
+    const passwordInput = document.getElementById("password");
+    const params = new URLSearchParams(window.location.search);
+    let creatingAccount = false;
+
+    function returnPath() {
+      return new URL("admin.html", window.location.href).href;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && !user.isAnonymous) window.location.replace(returnPath());
+    });
+
+    document.getElementById("switch-mode").addEventListener("click", (event) => {
+      event.preventDefault();
+      creatingAccount = !creatingAccount;
+      document.getElementById("page-title").textContent = creatingAccount ? "Create your account" : "Welcome back";
+      document.getElementById("switch-copy").textContent = creatingAccount ? "Already have an account?" : "Don't have an account?";
+      document.getElementById("switch-mode").textContent = creatingAccount ? "login" : "Create account";
+      submitButton.textContent = creatingAccount ? "Create account" : "login";
+      passwordInput.autocomplete = creatingAccount ? "new-password" : "current-password";
+      status.textContent = "";
+      status.classList.remove("error");
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submitButton.disabled = true;
+      status.classList.remove("error");
+      status.textContent = creatingAccount ? "Creating account…" : "Signing in…";
+
+      try {
+        const email = form.elements.email.value.trim();
+        const password = form.elements.password.value;
+        if (creatingAccount) {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+        window.location.replace(returnPath());
+      } catch (error) {
+        console.error("Authentication failed.", error);
+        const messages = {
+          "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "The Firebase Web API key is invalid. Replace it with the Web app config from Firebase project settings.",
+          "auth/operation-not-allowed": "Email/password sign-in is disabled. Enable it in Firebase Authentication settings.",
+          "auth/email-already-in-use": "An account already uses this email. Try logging in instead.",
+          "auth/invalid-email": "Enter a valid email address.",
+          "auth/invalid-credential": "The email or password is incorrect.",
+          "auth/weak-password": "Choose a password with at least 6 characters.",
+          "auth/network-request-failed": "Network error. Check your connection and try again."
+        };
+        status.textContent = messages[error.code] || `Could not ${creatingAccount ? "create the account" : "sign in"} (${error.code || "unknown error"}). Check Firebase Authentication setup and try again.`;
+        status.classList.add("error");
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+>>>>>>> 7d5bdd4 (Fix website page routing)
 </html>

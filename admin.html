@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,3 +118,124 @@
   </script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | BPP &amp; GOVS</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #f3f5f7;
+      color: #202938;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6%;
+      background: #111827;
+      color: #ffffff;
+    }
+    .topbar strong { letter-spacing: .04em; }
+    .logout-button {
+      border: 1px solid #d89b45;
+      border-radius: 6px;
+      background: transparent;
+      color: #ffffff;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 70px 24px;
+    }
+    h1 { margin: 0 0 10px; font-size: 36px; }
+    .intro { margin: 0 0 34px; color: #667085; }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .admin-button {
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #dde3ea;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #202938;
+      text-decoration: none;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, .06);
+      transition: transform .2s, border-color .2s;
+    }
+    .admin-button:hover {
+      transform: translateY(-3px);
+      border-color: #d89b45;
+    }
+    .admin-button strong { font-size: 22px; }
+    .admin-button span { color: #667085; font-size: 14px; }
+    @media (max-width: 650px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 29px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>BPP &amp; GOVS ADMIN</strong>
+    <button class="logout-button" id="logout-button" type="button">Log out</button>
+  </header>
+
+  <main>
+    <h1>Admin Control Panel</h1>
+    <p class="intro">Choose the section you want to manage.</p>
+
+    <div class="admin-grid">
+      <a class="admin-button" href="firebase/api-server/public/verify-irr/generate.html">
+        <strong>BPP</strong>
+        <span>Create and edit BPP records</span>
+      </a>
+      <a class="admin-button" href="secial/generate-application.html">
+        <strong>SOCIAL LINKT TO BPP</strong>
+        <span>Create and edit application records</span>
+      </a>
+      <a class="admin-button" href="taxfile/generate-tcc.html">
+        <strong>TAX TCC</strong>
+        <span>Create and edit TCC validation records</span>
+      </a>
+      <a class="admin-button" href="taxfile/generate-tcc.html">
+        <strong>Records</strong>
+        <span>View and manage existing saved records</span>
+      </a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { auth } from "./firebase/configure.js";
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user || user.isAnonymous) {
+        window.location.replace(new URL("login.html", window.location.href).href);
+      }
+    });
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.replace(new URL("login.html", window.location.href).href);
+    });
+  </script>
+</body>
+</html>
+>>>>>>> 7d5bdd4 (Fix website page routing)
