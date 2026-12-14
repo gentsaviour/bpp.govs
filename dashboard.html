@@ -49,7 +49,11 @@
         <p class="user-email" id="user-email"></p>
       </div>
       <div class="header-actions">
-        <a class="button-link" href="firebase/api-server/public/verify-irr/generate.html">＋ New profile</a>
+<<<<<<< HEAD
+        <a class="button-link" href="api-server/public/verify-irr/generate.html">＋ New profile</a>
+=======
+        <a class="button-link" href="api-server/public/verify-irr/generate.html">＋ New profile</a>
+>>>>>>> a3bb48e (Describe your changes)
         <button class="secondary" id="logout-button" type="button">Log out</button>
       </div>
     </header>
@@ -73,8 +77,13 @@
 
     function profileUrl(id, edit, data = {}) {
       const page = edit
-        ? "firebase/api-server/public/verify-irr/generate.html"
-        : "firebase/api-server/public/verify-irr/qrcodeData.html";
+<<<<<<< HEAD
+        ? "api-server/public/verify-irr/generate.html"
+        : "api-server/public/verify-irr/qrcodeData.html";
+=======
+        ? "api-server/public/verify-irr/generate.html"
+        : "api-server/public/verify-irr/qrcodeData.html";
+>>>>>>> a3bb48e (Describe your changes)
       const url = new URL(page, window.location.href);
       if (edit) {
         url.searchParams.set("profile", id);
